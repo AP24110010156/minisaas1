@@ -16,7 +16,7 @@ export default function Dashboard() {
     dispatch(fetchTasks())
     dispatch(fetchInsights())
 
-    const socket = io('http://localhost:5000')
+    const socket = io(import.meta.env.VITE_API_URL || 'http://localhost:5000')
     socket.on('task_updated', () => {
       dispatch(fetchTasks())
       dispatch(fetchInsights())
