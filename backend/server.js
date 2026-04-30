@@ -1,4 +1,7 @@
 require("dotenv").config();
+// Force Google DNS so MongoDB Atlas SRV records resolve correctly
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
