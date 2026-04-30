@@ -9,7 +9,7 @@ export default function Dashboard() {
   const dispatch = useDispatch()
   const { user } = useSelector(state => state.auth)
   const { tasks, insights } = useSelector(state => state.tasks)
-  
+
   const [formData, setFormData] = useState({ title: '', description: '', category: '', deadline: '' })
 
   useEffect(() => {
@@ -43,14 +43,14 @@ export default function Dashboard() {
     <div className="dashboard">
       {/* Sidebar */}
       <div className="sidebar">
-        <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '40px'}}>
-          <img src="/logo.png" alt="MiniSaaS Logo" style={{width: '40px', height: '40px', borderRadius: '8px'}} />
-          <h1 style={{marginBottom: 0}}>MiniSaaS</h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '40px' }}>
+          <img src="/logo.png" alt="MiniSaaS Logo" style={{ width: '40px', height: '40px', borderRadius: '8px' }} />
+          <h1 style={{ marginBottom: 0 }}>MiniSaaS</h1>
         </div>
         <div className="nav-link active">
           <LayoutDashboard size={20} /> Dashboard
         </div>
-        <button onClick={() => dispatch(logout())} className="nav-link" style={{background:'none', border:'none', width:'100%', textAlign:'left', cursor:'pointer', marginTop:'auto'}}>
+        <button onClick={() => dispatch(logout())} className="nav-link" style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer', marginTop: 'auto' }}>
           <LogOut size={20} /> Logout
         </button>
       </div>
@@ -65,25 +65,25 @@ export default function Dashboard() {
         {insights && (
           <div className="insights-grid">
             <div className="insight-card glass">
-              <span style={{color: 'var(--text-muted)'}}>Total Tasks</span>
+              <span style={{ color: 'var(--text-muted)' }}>Total Tasks</span>
               <div className="insight-value">{insights.totalTasks}</div>
             </div>
             <div className="insight-card glass">
-              <span style={{color: 'var(--text-muted)'}}>Completed Tasks</span>
+              <span style={{ color: 'var(--text-muted)' }}>Completed Tasks</span>
               <div className="insight-value">{insights.completedTasks}</div>
             </div>
             <div className="insight-card glass">
-              <span style={{color: 'var(--text-muted)'}}>Tasks Completed Today</span>
+              <span style={{ color: 'var(--text-muted)' }}>Tasks Completed Today</span>
               <div className="insight-value">{insights.completedToday}</div>
-              <p style={{fontSize:'0.85rem', color:'var(--success)'}}>You completed {insights.completedToday} tasks today!</p>
+              <p style={{ fontSize: '0.85rem', color: 'var(--success)' }}>You completed {insights.completedToday} tasks today!</p>
             </div>
             <div className="insight-card glass">
-              <span style={{color: 'var(--text-muted)'}}>Pending Tasks</span>
+              <span style={{ color: 'var(--text-muted)' }}>Pending Tasks</span>
               <div className="insight-value">{insights.pendingTasks}</div>
             </div>
             <div className="insight-card glass">
-              <span style={{color: 'var(--text-muted)'}}>Most Active Category</span>
-              <div className="insight-value" style={{fontSize:'1.5rem'}}>{insights.mostActiveCategory}</div>
+              <span style={{ color: 'var(--text-muted)' }}>Most Active Category</span>
+              <div className="insight-value" style={{ fontSize: '1.5rem' }}>{insights.mostActiveCategory}</div>
             </div>
           </div>
         )}
@@ -91,7 +91,7 @@ export default function Dashboard() {
         <div className="content-grid">
           {/* Task List */}
           <div className="task-list">
-            <h3 style={{marginBottom: '16px'}}>Your Tasks (Sorted by Priority)</h3>
+            <h3 style={{ marginBottom: '16px' }}>Your Tasks (Sorted by Priority)</h3>
             {tasks.map(task => {
               const isOverdue = task.priorityScore > 1000 && task.status !== 'Completed';
               const isHigh = task.priorityScore > 990 && task.status !== 'Completed';
@@ -102,21 +102,21 @@ export default function Dashboard() {
               return (
                 <div key={task._id} className={className}>
                   <div className="task-info">
-                    <p style={{fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '4px'}}>ID: {task._id}</p>
+                    <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '4px' }}>ID: {task._id}</p>
                     <h3>{task.title} <span className={`badge ${task.status === 'Completed' ? 'completed' : task.status === 'In Progress' ? 'progress' : 'pending'}`}>{task.status}</span></h3>
-                    <p style={{fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '8px'}}>{task.description}</p>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '8px' }}>{task.description}</p>
                     <div className="task-meta">
                       <span>Category: {task.category}</span>
                       <span>Created: {new Date(task.createdAt).toLocaleDateString()}</span>
                       <span>Due: {new Date(task.deadline).toLocaleDateString()}</span>
-                      <span style={{color: 'var(--accent)'}}>Priority: {task.priorityScore > 1000 ? 'Highest (Overdue)' : Math.round(task.priorityScore)}</span>
+                      <span style={{ color: 'var(--accent)' }}>Priority: {task.priorityScore > 1000 ? 'Highest (Overdue)' : Math.round(task.priorityScore)}</span>
                     </div>
                   </div>
                   <div className="task-actions">
-                    <select 
-                      value={task.status} 
+                    <select
+                      value={task.status}
                       onChange={e => handleStatusChange(task._id, e.target.value)}
-                      style={{background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-glass)', color: 'white', padding: '4px 8px', borderRadius: '4px', marginRight: '8px'}}
+                      style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-glass)', color: 'white', padding: '4px 8px', borderRadius: '4px', marginRight: '8px' }}
                     >
                       <option value="Pending">Pending</option>
                       <option value="In Progress">In Progress</option>
@@ -132,26 +132,26 @@ export default function Dashboard() {
 
           {/* Add Task Form */}
           <div>
-            <div className="glass" style={{padding: '24px', position: 'sticky', top: '32px'}}>
-              <h3 style={{marginBottom: '20px'}}>Create New Task</h3>
+            <div className="glass" style={{ padding: '24px', position: 'sticky', top: '32px' }}>
+              <h3 style={{ marginBottom: '20px' }}>Create New Task</h3>
               <form onSubmit={handleAddTask}>
                 <div className="input-group">
                   <label>Title</label>
-                  <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} />
+                  <input required type="text" value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} />
                 </div>
                 <div className="input-group">
                   <label>Description</label>
-                  <input required type="text" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} />
+                  <input required type="text" value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} />
                 </div>
                 <div className="input-group">
                   <label>Category</label>
-                  <input required type="text" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} placeholder="e.g. Work, Personal" />
+                  <input required type="text" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="e.g. Work, Personal" />
                 </div>
                 <div className="input-group">
                   <label>Deadline</label>
-                  <input required type="date" value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} />
+                  <input required type="date" value={formData.deadline} onChange={e => setFormData({ ...formData, deadline: e.target.value })} />
                 </div>
-                <button type="submit" className="btn-primary" style={{display: 'flex', justifyContent: 'center', gap: '8px'}}>
+                <button type="submit" className="btn-primary" style={{ display: 'flex', justifyContent: 'center', gap: '8px' }}>
                   <Plus size={20} /> Add Task
                 </button>
               </form>
